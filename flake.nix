@@ -4,6 +4,11 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     mango = {
       url = "github:mangowm/mango";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -20,9 +25,10 @@
     };
   };
 
-  outputs = { nixpkgs, mango, noctalia, noctalia-greeter, ... }: {
+  outputs = { nixpkgs, home-manager, mango, noctalia, noctalia-greeter, ... }@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
 
       modules = [
         ./configuration.nix
@@ -34,6 +40,14 @@
             enable = true;
             settings.keyboard.layout = "br";
           };
+        }
+
+        home-manager.nixosModules.home-manager
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          home-manager.extraSpecialArgs = { inherit inputs; };
+          home-manager.users.vibewill = import ./home.nix;
         }
       ];
     };
