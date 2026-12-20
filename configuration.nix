@@ -92,6 +92,16 @@
   # ==========================================
 
   services.printing.enable = true;
+  
+  # Gera os arquivos base em /etc/containers (incluindo policy.json)
+  virtualisation.containers.enable = true;
+
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true; # Cria o alias `docker` apontando para `podman`
+    defaultNetwork.settings.dns_enabled = true; # Permite resolução DNS entre contêineres
+  };
+
 
   # ==========================================
   # AUDIO - PIPEWIRE
@@ -129,11 +139,8 @@
   programs.firefox.enable = true;
 
   environment.systemPackages = with pkgs; [
-    kitty
-    git
-    google-chrome
-    nautilus
-    obs-studio
+   
+    
   ];
 
   # ==========================================
