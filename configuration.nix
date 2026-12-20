@@ -129,8 +129,23 @@
     extraGroups = [
       "networkmanager"
       "wheel"
+      "libvirtd"
     ];
+  }; 
+
+  # ==========================================
+  # VIRT-MANAGER
+  #===========================================
+ 
+  programs.virt-manager.enable = true;
+
+  virtualisation.libvirtd = {
+    enable = true;
+    qemu = {
+      vhostUserPackages = with pkgs; [ virtiofsd ]; # pastas compartilhadas (virtiofs)
+    };
   };
+  
 
   # ==========================================
   # APLICATIVOS
